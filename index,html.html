@@ -1,0 +1,1403 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bahan Ajar Interaktif PAI Kelas X - Menghindari Pergaulan Bebas & Zina</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Amiri (untuk teks Arab yang indah dan jelas) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        arabic: ['"Amiri"', 'serif'],
+                    },
+                    colors: {
+                        emerald: {
+                            50: '#ecfdf5',
+                            100: '#d1fae5',
+                            200: '#a7f3d0',
+                            600: '#059669',
+                            700: '#047857',
+                            800: '#065f46',
+                            900: '#064e3b',
+                        },
+                        cream: {
+                            50: '#fdfcf8',
+                            100: '#f9f6ee',
+                            200: '#f1ead8',
+                        },
+                        amber: {
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                            600: '#d97706',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Utilities & Animations */
+        body {
+            background-color: #fdfcf8;
+            color: #1f2937;
+            overflow-x: hidden;
+        }
+
+        .arabic-text {
+            font-family: 'Amiri', serif;
+            line-height: 2.3;
+            direction: rtl;
+        }
+
+        /* Tajwid Interactive Hover/Active Styles */
+        .tajwid-word {
+            cursor: pointer;
+            padding: 2px 6px;
+            border-radius: 8px;
+            transition: all 0.2s ease;
+            border-bottom: 2px dashed #d97706;
+            display: inline-block;
+            margin: 0 2px;
+        }
+
+        .tajwid-word:hover, .tajwid-word.active {
+            background-color: #fef3c7;
+            color: #065f46;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 6px -1px rgba(217, 119, 6, 0.2);
+            border-bottom-style: solid;
+        }
+
+        /* Tab Transition */
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.35s ease-out forwards;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Custom Scrollbar for horizontal nav on mobile */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Print styles for Certificate */
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            #certificate-area, #certificate-area * {
+                visibility: visible;
+            }
+            #certificate-area {
+                position: fixed;
+                left: 0;
+                top: 0;
+                width: 100%;
+                box-shadow: none !important;
+                border: 4px solid #065f46 !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-emerald-200 selection:text-emerald-900">
+
+    <!-- Header / Navbar -->
+    <header class="bg-gradient-to-r from-emerald-900 via-emerald-800 to-emerald-900 text-white shadow-lg sticky top-0 z-40">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between py-3.5 gap-3">
+                <!-- Brand & Title -->
+                <div class="flex items-center gap-3">
+                    <div class="w-11 h-11 rounded-xl bg-amber-500/20 border border-amber-400/40 flex items-center justify-center text-amber-300 shrink-0 shadow-inner">
+                        <i data-lucide="book-open-check" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span class="text-xs font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/30">
+                                PAI & Budi Pekerti • Kelas X SMA
+                            </span>
+                            <span class="hidden sm:inline-block text-xs text-emerald-200">Fokus Tujuan: Keyakinan & Akidah</span>
+                        </div>
+                        <h1 class="text-base sm:text-lg font-bold tracking-tight text-white mt-0.5 leading-snug">
+                            Meyakini Pergaulan Bebas & Zina sebagai Larangan Agama
+                        </h1>
+                    </div>
+                </div>
+
+                <!-- Mode / Progress Indicator -->
+                <div class="hidden lg:flex items-center gap-3 bg-emerald-950/50 px-3.5 py-2 rounded-xl border border-emerald-700/50">
+                    <div class="text-right">
+                        <p class="text-[11px] text-emerald-300 uppercase font-semibold">Progres Belajar</p>
+                        <p id="progress-text" class="text-xs font-bold text-amber-300">1 / 5 Modul Selesai</p>
+                    </div>
+                    <div class="w-10 h-10 rounded-full bg-emerald-800 flex items-center justify-center border-2 border-amber-400 text-xs font-bold text-white" id="progress-circle">
+                        20%
+                    </div>
+                </div>
+            </div>
+
+            <!-- Navigation Tabs -->
+            <nav class="flex overflow-x-auto no-scrollbar gap-1.5 pb-2.5 pt-1" aria-label="Menu Pembelajaran">
+                <button onclick="switchTab('beranda')" id="btn-beranda" class="nav-btn active flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold whitespace-nowrap transition-all bg-amber-500 text-emerald-950 shadow-md">
+                    <i data-lucide="compass" class="w-4 h-4"></i>
+                    <span>1. Beranda & Tujuan</span>
+                </button>
+                <button onclick="switchTab('dalil')" id="btn-dalil" class="nav-btn flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium whitespace-nowrap transition-all text-emerald-100 hover:bg-emerald-800/80">
+                    <i data-lucide="book-open" class="w-4 h-4"></i>
+                    <span>2. Kajian Dalil</span>
+                </button>
+                <button onclick="switchTab('materi')" id="btn-materi" class="nav-btn flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium whitespace-nowrap transition-all text-emerald-100 hover:bg-emerald-800/80">
+                    <i data-lucide="layers" class="w-4 h-4"></i>
+                    <span>3. Materi & Studi Kasus</span>
+                </button>
+                <button onclick="switchTab('kuis')" id="btn-kuis" class="nav-btn flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium whitespace-nowrap transition-all text-emerald-100 hover:bg-emerald-800/80">
+                    <i data-lucide="award" class="w-4 h-4"></i>
+                    <span>4. Kuis Evaluasi</span>
+                </button>
+                <button onclick="switchTab('refleksi')" id="btn-refleksi" class="nav-btn flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium whitespace-nowrap transition-all text-emerald-100 hover:bg-emerald-800/80">
+                    <i data-lucide="heart-handshake" class="w-4 h-4"></i>
+                    <span>5. Refleksi & Komitmen</span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="flex-grow max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+        <!-- ========================================================= -->
+        <!-- TAB 1: BERANDA & TUJUAN PEMBELAJARAN                      -->
+        <!-- ========================================================= -->
+        <section id="tab-beranda" class="tab-content active space-y-6">
+            <!-- Hero Banner -->
+            <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-emerald-800 via-emerald-900 to-teal-950 text-white p-6 sm:p-10 shadow-xl border border-emerald-700/40">
+                <div class="relative z-10 max-w-3xl space-y-4">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-400/20 border border-amber-300/30 text-amber-300 text-xs font-semibold">
+                        <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                        <span>Dimensi Sikap Spiritual (Akidah & Akhlak) • Fase E</span>
+                    </div>
+                    <h2 class="text-2xl sm:text-4xl font-extrabold leading-tight tracking-tight">
+                        Meyakini Sepenuh Hati Bahwa Pergaulan Bebas & Zina adalah <span class="text-amber-400">Larangan Agama</span>
+                    </h2>
+                    <p class="text-emerald-100/90 text-sm sm:text-base leading-relaxed">
+                        Keyakinan yang kokoh bahwa Allah Swt. melarang pergaulan bebas dan zina merupakan fondasi utama pelindung kehormatan remaja. Larangan ini adalah wujud <strong>kasih sayang Allah</strong> untuk menjaga kesucian iman, akal, dan martabat manusia.
+                    </p>
+                    <div class="pt-2 flex flex-wrap gap-3">
+                        <button onclick="switchTab('dalil')" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-emerald-950 font-bold text-sm transition-all shadow-lg shadow-amber-500/20 cursor-pointer">
+                            <span>Kaji Landasan Dalil (Qath'i)</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </button>
+                        <button onclick="switchTab('refleksi')" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-sm backdrop-blur-sm border border-white/20 transition-all cursor-pointer">
+                            <span>Uji Tingkat Keyakinan & Ikrar</span>
+                        </button>
+                    </div>
+                </div>
+                <!-- Decorative Geometric Pattern -->
+                <div class="hidden md:block absolute -right-12 -bottom-12 opacity-15 pointer-events-none">
+                    <svg width="340" height="340" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="100" cy="100" r="90" stroke="#FBBF24" stroke-width="2" stroke-dasharray="6 6"/>
+                        <rect x="45" y="45" width="110" height="110" transform="rotate(45 100 100)" stroke="#FFFFFF" stroke-width="2"/>
+                        <rect x="45" y="45" width="110" height="110" stroke="#FBBF24" stroke-width="2"/>
+                        <circle cx="100" cy="100" r="40" stroke="#FFFFFF" stroke-width="2"/>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- Capaian Pembelajaran & Tujuan Pembelajaran Grid -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Capaian Pembelajaran (CP) -->
+                <div class="lg:col-span-5 bg-cream-100 rounded-2xl p-6 border border-cream-200 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-2.5 text-emerald-800 font-bold text-lg mb-3">
+                            <div class="p-2 rounded-lg bg-emerald-100 text-emerald-700">
+                                <i data-lucide="target" class="w-5 h-5"></i>
+                            </div>
+                            <h3>Capaian Pembelajaran (Fase E)</h3>
+                        </div>
+                        <p class="text-sm text-gray-700 leading-relaxed bg-white p-4 rounded-xl border border-cream-200">
+                            Peserta didik mampu menganalisis ayat Al-Qur'an dan hadis tentang larangan pergaulan bebas dan perbuatan zina; dapat membaca Al-Qur'an dengan tartil, menghafal dengan fasih dan lancar ayat Al-Qur'an serta hadis tentang larangan pergaulan bebas dan perbuatan zina; dapat menyajikan konten dan paparan mengenai larangan pergaulan bebas dan perbuatan zina; meyakini bahwa pergaulan bebas dan zina merupakan larangan agama; serta membiasakan sikap menghindari pergaulan bebas dan perbuatan zina dengan berhati-hati dan menjaga kehormatan diri.
+                        </p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-cream-200 flex items-center justify-between text-xs text-emerald-800 font-medium">
+                        <span>Profil Pelajar Pancasila:</span>
+                        <span class="px-2.5 py-1 rounded-md bg-emerald-100 text-emerald-800 font-semibold">Beriman, Bertakwa & Berakhlak Mulia</span>
+                    </div>
+                </div>
+
+                <!-- Tujuan Pembelajaran (TP) -->
+                <div class="lg:col-span-7 bg-white rounded-2xl p-6 border border-gray-200/80 shadow-sm">
+                    <div class="flex items-center gap-2.5 text-emerald-800 font-bold text-lg mb-4">
+                        <div class="p-2 rounded-lg bg-amber-100 text-amber-700">
+                            <i data-lucide="check-circle-2" class="w-5 h-5"></i>
+                        </div>
+                        <h3>Tujuan Pembelajaran Utama & Indikator Ketercapaian</h3>
+                    </div>
+
+                    <!-- Highlight Tujuan Utama Sesuai Permintaan Guru -->
+                    <div class="mb-4 p-4 rounded-2xl bg-gradient-to-r from-amber-100/90 to-amber-50 border-2 border-amber-400 shadow-xs">
+                        <span class="text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-md bg-amber-500 text-emerald-950">Tujuan Pembelajaran Inti</span>
+                        <p class="text-sm sm:text-base font-extrabold text-emerald-950 mt-1.5 leading-snug">
+                            "Peserta didik mampu meyakini dengan sepenuh hati bahwa pergaulan bebas dan perbuatan zina merupakan larangan tegas agama Islam yang wajib dijauhi demi menjaga kesucian iman dan martabat diri."
+                        </p>
+                    </div>
+
+                    <div class="space-y-3">
+                        <div class="flex items-start gap-3.5 p-3.5 rounded-xl bg-emerald-50/70 border border-emerald-100">
+                            <span class="w-7 h-7 rounded-lg bg-emerald-700 text-white font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">1</span>
+                            <div>
+                                <h4 class="font-bold text-gray-900 text-sm">Memahami Ketegasan Hukum Haram (Qath'i)</h4>
+                                <p class="text-xs sm:text-sm text-gray-600 mt-0.5">Mengidentifikasi dalil Al-Qur'an (<strong>QS. Al-Isra'/17: 32</strong> & <strong>QS. An-Nur/24: 2</strong>) dan hadis sebagai dasar keharaman zina dan pergaulan bebas.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-3.5 p-3.5 rounded-xl bg-emerald-50/70 border border-emerald-100">
+                            <span class="w-7 h-7 rounded-lg bg-emerald-700 text-white font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">2</span>
+                            <div>
+                                <h4 class="font-bold text-gray-900 text-sm">Menghubungkan Keharaman Zina dengan Kesempurnaan Iman</h4>
+                                <p class="text-xs sm:text-sm text-gray-600 mt-0.5">Meyakini bahwa meninggalkan pergaulan bebas adalah bukti nyata keimanan dan rasa takut (<em>khasyah</em>) kepada Allah Swt.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-3.5 p-3.5 rounded-xl bg-emerald-50/70 border border-emerald-100">
+                            <span class="w-7 h-7 rounded-lg bg-emerald-700 text-white font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">3</span>
+                            <div>
+                                <h4 class="font-bold text-gray-900 text-sm">Menghadirkan Sikap Muraqabah (Merasa Diawasi Allah)</h4>
+                                <p class="text-xs sm:text-sm text-gray-600 mt-0.5">Menyadari bahwa Allah Swt. Maha Melihat (<em>Al-Bashir</em>) di tempat sepi maupun ramai sehingga hati menolak segala pintu kemaksiatan.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pemantik Diskusi Kelas -->
+            <div class="bg-gradient-to-r from-amber-50 to-cream-100 rounded-2xl p-6 border border-amber-200 flex flex-col sm:flex-row items-start sm:items-center gap-4">
+                <div class="w-12 h-12 rounded-2xl bg-amber-500 text-white flex items-center justify-center shrink-0 shadow-md">
+                    <i data-lucide="message-circle-question" class="w-6 h-6"></i>
+                </div>
+                <div class="flex-grow">
+                    <h4 class="font-bold text-amber-900 text-base">Pertanyaan Pemantik Diskusi Kelas:</h4>
+                    <p class="text-sm text-amber-950/80 mt-1 italic">
+                        "Mengapa dalam QS. Al-Isra' ayat 32, Allah Swt. menggunakan redaksi <strong>'Janganlah kamu mendekati zina'</strong> (<em>wala taqrabuz-zina</em>), bukan sekadar 'Janganlah kamu berzina'? Apa makna psikologis dan preventif di balik pemilihan kata tersebut bagi remaja?"
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- TAB 2: KAJIAN DALIL (AL-QUR'AN & HADIS)                   -->
+        <!-- ========================================================= -->
+        <section id="tab-dalil" class="tab-content space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-white p-5 rounded-2xl border border-gray-200 shadow-sm">
+                <div>
+                    <h2 class="text-xl font-bold text-emerald-900">Kajian Dalil Naqli & Hukum Tajwid Interaktif</h2>
+                    <p class="text-sm text-gray-600">Klik pada potongan lafaz Arab yang bergaris bawah putus-putus untuk melihat analisis <strong>Hukum Tajwid</strong> dan maknanya.</p>
+                </div>
+                <span class="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-lg bg-amber-100 text-amber-800 self-start sm:self-center">
+                    <i data-lucide="mouse-pointer-click" class="w-4 h-4"></i>
+                    Mode Interaktif Aktif
+                </span>
+            </div>
+
+            <!-- KARTU DALIL 1: QS. AL-ISRA / 17: 32 -->
+            <div class="bg-white rounded-3xl border border-gray-200 shadow-sm overflow-hidden">
+                <div class="bg-emerald-800 text-white px-6 py-4 flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex items-center gap-2.5">
+                        <span class="px-2.5 py-1 rounded-lg bg-amber-500 text-emerald-950 font-bold text-xs">Dalil Utama 1</span>
+                        <h3 class="font-bold text-base sm:text-lg">QS. Al-Isra' (17) Ayat 32</h3>
+                    </div>
+                    <span class="text-xs text-emerald-200">Larangan Mendekati Zina</span>
+                </div>
+
+                <div class="p-6 space-y-6">
+                    <!-- Teks Arab Interaktif -->
+                    <div class="bg-cream-50 rounded-2xl p-6 sm:p-8 border border-cream-200 text-right">
+                        <p class="arabic-text text-2xl sm:text-4xl text-gray-900 font-normal leading-loose" dir="rtl">
+                            <span class="tajwid-word active" onclick="showTajwid('isra', 0, this)">وَلَا تَقْرَبُوا</span>
+                            <span class="tajwid-word" onclick="showTajwid('isra', 1, this)">الزِّنٰىٓ</span>
+                            <span class="tajwid-word" onclick="showTajwid('isra', 2, this)">اِنَّهٗ</span>
+                            <span>كَانَ</span>
+                            <span class="tajwid-word" onclick="showTajwid('isra', 3, this)">فَاحِشَةً ۗ</span>
+                            <span>وَسَاۤءَ</span>
+                            <span class="tajwid-word" onclick="showTajwid('isra', 4, this)">سَبِيْلًا</span>
+                        </p>
+                    </div>
+
+                    <!-- Kotak Penjelasan Tajwid Dinamis -->
+                    <div id="tajwid-box-isra" class="bg-amber-50 border-l-4 border-amber-500 rounded-r-xl p-4 transition-all">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold uppercase tracking-wider text-amber-800 flex items-center gap-1.5">
+                                <i data-lucide="info" class="w-4 h-4"></i> Analisis Tajwid Lafaz Terpilih
+                            </span>
+                            <span id="isra-tajwid-badge" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-amber-200 text-amber-900">Mad Thabi'i & Qalqalah Sugra</span>
+                        </div>
+                        <p id="isra-tajwid-desc" class="text-sm text-gray-800 mt-1.5 leading-relaxed">
+                            <strong>وَلَا تَقْرَبُوا (Walaa taqrabuu):</strong> Terdapat <em>Mad Thabi'i</em> pada huruf Lam berharakat fathah bertemu alif (dibaca panjang 2 harakat), serta <em>Qalqalah Sugra</em> pada huruf Qaf sukun di tengah kalimat (dibaca memantul ringan).
+                        </p>
+                    </div>
+
+                    <!-- Transliterasi & Terjemahan -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="p-4 rounded-xl bg-gray-50 border border-gray-200/80">
+                            <h4 class="text-xs font-bold uppercase text-emerald-700 mb-1">Transliterasi Latin</h4>
+                            <p class="text-sm text-gray-700 italic leading-relaxed">
+                                "Wa lā taqrabuz-zinā innahū kāna fāḥisyah(tan), wa sā'a sabīlā(n)."
+                            </p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-emerald-50/60 border border-emerald-100">
+                            <h4 class="text-xs font-bold uppercase text-emerald-800 mb-1">Terjemahan (Kemenag RI)</h4>
+                            <p class="text-sm text-gray-800 font-medium leading-relaxed">
+                                "Dan janganlah kamu mendekati zina; (zina) itu sungguh suatu perbuatan keji, dan suatu jalan yang buruk."
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Isi Kandungan Ayat -->
+                    <div class="bg-white rounded-xl p-4 border border-gray-200">
+                        <h4 class="font-bold text-emerald-900 text-sm mb-2 flex items-center gap-2">
+                            <i data-lucide="lightbulb" class="w-4 h-4 text-amber-500"></i>
+                            Poin Penting Kandungan QS. Al-Isra' Ayat 32:
+                        </h4>
+                        <ul class="text-sm text-gray-700 space-y-1.5 list-disc list-inside">
+                            <li><strong>Tindakan Preventif (Saddudz-Dzari'ah):</strong> Allah melarang segala pintu/jalan yang mengarah pada zina (seperti berkhalwat/berduaan, pacaran melampaui batas, mengumbar pandangan, dan konten pornografi).</li>
+                            <li><strong>Sifat Perbuatan Zina (<em>Fahisyah</em>):</strong> Zina disebut perbuatan keji karena merusak kehormatan manusia, melanggar hukum Allah, dan mengundang murka-Nya.</li>
+                            <li><strong>Jalan yang Buruk (<em>Sa'a Sabila</em>):</strong> Zina merusak tatanan keluarga, mengaburkan nasab (keturunan), dan menjerumuskan pelakunya pada kehinaan dunia serta akhirat.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- KARTU DALIL 2: QS. AN-NUR / 24: 2 -->
+            <div class="bg-white rounded-3xl border border-gray-200 shadow-sm overflow-hidden">
+                <div class="bg-emerald-800 text-white px-6 py-4 flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex items-center gap-2.5">
+                        <span class="px-2.5 py-1 rounded-lg bg-amber-500 text-emerald-950 font-bold text-xs">Dalil Utama 2</span>
+                        <h3 class="font-bold text-base sm:text-lg">QS. An-Nur (24) Ayat 2</h3>
+                    </div>
+                    <span class="text-xs text-emerald-200">Ketegasan Sanksi Hukum Pelaku Zina</span>
+                </div>
+
+                <div class="p-6 space-y-6">
+                    <!-- Teks Arab Interaktif -->
+                    <div class="bg-cream-50 rounded-2xl p-6 sm:p-8 border border-cream-200 text-right">
+                        <p class="arabic-text text-2xl sm:text-3xl text-gray-900 font-normal leading-loose" dir="rtl">
+                            <span class="tajwid-word active" onclick="showTajwid('nur', 0, this)">اَلزَّانِيَةُ وَالزَّانِيْ</span>
+                            <span>فَاجْلِدُوْا كُلَّ وَاحِدٍ</span>
+                            <span class="tajwid-word" onclick="showTajwid('nur', 1, this)">مِّنْهُمَا</span>
+                            <span>مِائَةَ جَلْدَةٍ ۖ وَّلَا تَأْخُذْكُمْ بِهِمَا</span>
+                            <span class="tajwid-word" onclick="showTajwid('nur', 2, this)">رَأْفَةٌ فِيْ</span>
+                            <span>دِيْنِ اللّٰهِ اِنْ كُنْتُمْ تُؤْمِنُوْنَ بِاللّٰهِ وَالْيَوْمِ الْاٰخِرِۚ وَلْيَشْهَدْ عَذَابَهُمَا</span>
+                            <span class="tajwid-word" onclick="showTajwid('nur', 3, this)">طَاۤىِٕفَةٌ مِّنَ</span>
+                            <span>الْمُؤْمِنِيْنَ</span>
+                        </p>
+                    </div>
+
+                    <!-- Kotak Penjelasan Tajwid Dinamis -->
+                    <div id="tajwid-box-nur" class="bg-amber-50 border-l-4 border-amber-500 rounded-r-xl p-4 transition-all">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold uppercase tracking-wider text-amber-800 flex items-center gap-1.5">
+                                <i data-lucide="info" class="w-4 h-4"></i> Analisis Tajwid Lafaz Terpilih
+                            </span>
+                            <span id="nur-tajwid-badge" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-amber-200 text-amber-900">Alif Lam Syamsiyah</span>
+                        </div>
+                        <p id="nur-tajwid-desc" class="text-sm text-gray-800 mt-1.5 leading-relaxed">
+                            <strong>اَلزَّانِيَةُ وَالزَّانِيْ (Az-zaaniyatu waz-zaanii):</strong> Terdapat hukum <em>Alif Lam Syamsiyah</em> karena Alif Lam bertemu dengan huruf Zai (ز) bertasydid, sehingga huruf Lam dileburkan ke huruf Zai.
+                        </p>
+                    </div>
+
+                    <!-- Transliterasi & Terjemahan -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="p-4 rounded-xl bg-gray-50 border border-gray-200/80">
+                            <h4 class="text-xs font-bold uppercase text-emerald-700 mb-1">Transliterasi Latin</h4>
+                            <p class="text-sm text-gray-700 italic leading-relaxed">
+                                "Az-zāniyatu waz-zānī fajlidū kulla wāḥidim minhumā mi'ata jaldah(tin), wa lā ta'khużkum bihimā ra'fatun fī dīnillāhi in kuntum tu'minūna billāhi wal-yaumil-ākhir(i), walyasyhad 'ażābahumā ṭā'ifatum minal-mu'minīn(a)."
+                            </p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-emerald-50/60 border border-emerald-100">
+                            <h4 class="text-xs font-bold uppercase text-emerald-800 mb-1">Terjemahan (Kemenag RI)</h4>
+                            <p class="text-sm text-gray-800 font-medium leading-relaxed">
+                                "Pezina perempuan dan pezina laki-laki, deralah masing-masing dari keduanya seratus kali, dan janganlah rasa belas kasihan kepada keduanya mencegah kamu untuk (menjalankan) agama (hukum) Allah, jika kamu beriman kepada Allah dan hari kemudian; dan hendaklah (pelaksanaan) hukuman mereka disaksikan oleh sebagian orang-orang yang beriman."
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Isi Kandungan Ayat -->
+                    <div class="bg-white rounded-xl p-4 border border-gray-200">
+                        <h4 class="font-bold text-emerald-900 text-sm mb-2 flex items-center gap-2">
+                            <i data-lucide="lightbulb" class="w-4 h-4 text-amber-500"></i>
+                            Poin Penting Kandungan QS. An-Nur Ayat 2:
+                        </h4>
+                        <ul class="text-sm text-gray-700 space-y-1.5 list-disc list-inside">
+                            <li><strong>Kesetaraan Hukum:</strong> Hukuman bagi pezina laki-laki dan perempuan yang belum menikah (<em>ghairu muhshan</em>) adalah sama, yaitu dicambuk/didera 100 kali (dan diasingkan selama 1 tahun menurut hadis).</li>
+                            <li><strong>Ketegasan Penegakan Hukum:</strong> Aparat penegak hukum tidak boleh terpengaruh rasa belas kasihan untuk membatalkan ketetapan Allah Swt.</li>
+                            <li><strong>Efek Jera Sosial (<em>Deterrent Effect</em>):</strong> Eksekusi hukuman disaksikan sekelompok kaum mukminin agar menjadi pelajaran berharga bagi masyarakat luas agar tidak meniru perbuatan serupa.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- KARTU DALIL 3: HADIS NABI SAW -->
+            <div class="bg-gradient-to-br from-emerald-900 to-emerald-950 text-white rounded-3xl p-6 sm:p-8 shadow-md">
+                <div class="flex items-center gap-2 text-amber-400 text-xs font-bold uppercase tracking-wider mb-3">
+                    <i data-lucide="quote" class="w-4 h-4"></i>
+                    <span>Hadis Pendukung (HR. Bukhari & Muslim)</span>
+                </div>
+                <p class="arabic-text text-xl sm:text-2xl text-right text-amber-100 mb-4" dir="rtl">
+                    لَا يَزْنِي الزَّانِي حِينَ يَزْنِي وَهُوَ مُؤْمِنٌ ...
+                </p>
+                <p class="text-sm sm:text-base text-emerald-100 leading-relaxed">
+                    <strong>Artinya:</strong> <em>"Tidaklah seorang pezina berzina ketika ia sedang berzina dalam keadaan beriman..."</em> (HR. Bukhari No. 2475 dan Muslim No. 57).
+                </p>
+                <div class="mt-4 pt-4 border-t border-emerald-800 text-xs sm:text-sm text-emerald-200">
+                    <strong>Makna Hadis:</strong> Iman yang sempurna menjadi benteng utama seseorang dari maksiat. Ketika seseorang nekat melakukan zina, cahaya dan kesempurnaan imannya terlepas darinya karena ia lebih memperturutkan hawa nafsunya daripada rasa takut kepada Allah Swt.
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- TAB 3: MATERI & STUDI KASUS (ANALISIS DAMPAK)             -->
+        <!-- ========================================================= -->
+        <section id="tab-materi" class="tab-content space-y-8">
+            <!-- Bagian A: Konsep Dasar & Klasifikasi Zina -->
+            <div>
+                <div class="mb-4">
+                    <h2 class="text-xl font-bold text-emerald-900">A. Memahami Pergaulan Bebas & Klasifikasi Zina</h2>
+                    <p class="text-sm text-gray-600">Klik kartu di bawah ini untuk melihat penjelasan mendalam.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <!-- Card 1 -->
+                    <div class="bg-white rounded-2xl p-5 border border-gray-200 shadow-sm hover:border-emerald-400 transition-all">
+                        <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center mb-3">
+                            <i data-lucide="users" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="font-bold text-gray-900 text-base">Pergaulan Bebas</h3>
+                        <p class="text-xs sm:text-sm text-gray-600 mt-2 leading-relaxed">
+                            Perilaku berinteraksi sosial yang menyimpang melewati batas-batas norma agama, kesusilaan, dan hukum yang berlaku (seperti pacaran tanpa batas, pesta minuman keras, penyalahgunaan narkoba, hingga seks bebas).
+                        </p>
+                    </div>
+
+                    <!-- Card 2 -->
+                    <div class="bg-white rounded-2xl p-5 border border-gray-200 shadow-sm hover:border-amber-400 transition-all">
+                        <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center mb-3">
+                            <i data-lucide="shield-alert" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="font-bold text-gray-900 text-base">Zina Ghairu Muhshan</h3>
+                        <p class="text-xs sm:text-sm text-gray-600 mt-2 leading-relaxed">
+                            Perbuatan zina yang dilakukan oleh laki-laki dan perempuan yang <strong>belum pernah menikah</strong> (lajang/remaja). Sanksi hukum fikihnya adalah dicambuk 100 kali dan diasingkan selama 1 tahun.
+                        </p>
+                    </div>
+
+                    <!-- Card 3 -->
+                    <div class="bg-white rounded-2xl p-5 border border-gray-200 shadow-sm hover:border-rose-400 transition-all">
+                        <div class="w-10 h-10 rounded-xl bg-rose-100 text-rose-700 flex items-center justify-center mb-3">
+                            <i data-lucide="alert-octagon" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="font-bold text-gray-900 text-base">Zina Muhshan</h3>
+                        <p class="text-xs sm:text-sm text-gray-600 mt-2 leading-relaxed">
+                            Perbuatan zina yang dilakukan oleh seseorang yang <strong>sudah atau pernah menikah</strong> secara sah. Sanksinya jauh lebih berat (rajam) karena ia telah memiliki saluran halal namun mengkhianati ikatan pernikahan.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bagian B: Analisis Dampak Buruk (Interactive Tabs/Accordion) -->
+            <div class="bg-white rounded-3xl p-6 border border-gray-200 shadow-sm">
+                <h2 class="text-xl font-bold text-emerald-900 mb-1">B. Analisis Dampak Buruk Pergaulan Bebas & Zina</h2>
+                <p class="text-sm text-gray-600 mb-5">Pilih kategori dampak di bawah ini untuk melihat konsekuensi nyata bagi masa depan remaja:</p>
+
+                <!-- Filter Buttons -->
+                <div class="flex flex-wrap gap-2 mb-5">
+                    <button onclick="selectImpact('agama', this)" class="impact-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-emerald-700 text-white transition-all cursor-pointer">
+                        1. Aspek Agama & Akhirat
+                    </button>
+                    <button onclick="selectImpact('medis', this)" class="impact-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-gray-100 text-gray-700 hover:bg-gray-200 transition-all cursor-pointer">
+                        2. Aspek Kesehatan / Medis
+                    </button>
+                    <button onclick="selectImpact('psikologis', this)" class="impact-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-gray-100 text-gray-700 hover:bg-gray-200 transition-all cursor-pointer">
+                        3. Aspek Psikologis & Masa Depan
+                    </button>
+                    <button onclick="selectImpact('sosial', this)" class="impact-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-gray-100 text-gray-700 hover:bg-gray-200 transition-all cursor-pointer">
+                        4. Aspek Sosial & Nasab
+                    </button>
+                </div>
+
+                <!-- Dynamic Impact Content Panel -->
+                <div id="impact-display" class="bg-cream-50 rounded-2xl p-5 sm:p-6 border border-cream-200">
+                    <!-- Filled by JS -->
+                </div>
+            </div>
+
+            <!-- Bagian C: Benteng Pencegahan -->
+            <div class="bg-emerald-50 rounded-3xl p-6 border border-emerald-200">
+                <h2 class="text-lg sm:text-xl font-bold text-emerald-900 mb-4 flex items-center gap-2">
+                    <i data-lucide="shield-check" class="w-6 h-6 text-emerald-700"></i>
+                    <span>C. 5 Benteng Pencegahan Pergaulan Bebas bagi Pelajar SMA</span>
+                </h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+                    <div class="bg-white p-4 rounded-xl border border-emerald-100 shadow-xs">
+                        <span class="text-xs font-extrabold text-amber-600">01. GHADDUL BASHAR</span>
+                        <h4 class="font-bold text-gray-900 text-sm mt-1">Menjaga Pandangan</h4>
+                        <p class="text-xs text-gray-600 mt-1">Memfilter tontonan di media sosial, menjauhi konten pornografi, dan menjaga interaksi lawan jenis.</p>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl border border-emerald-100 shadow-xs">
+                        <span class="text-xs font-extrabold text-amber-600">02. HINDARI KHALWAT</span>
+                        <h4 class="font-bold text-gray-900 text-sm mt-1">Tidak Berduaan</h4>
+                        <p class="text-xs text-gray-600 mt-1">Menghindari berduaan di tempat sepi dengan lawan jenis non-mahram agar tidak digoda setan.</p>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl border border-emerald-100 shadow-xs">
+                        <span class="text-xs font-extrabold text-amber-600">03. PILIH LINGKUNGAN</span>
+                        <h4 class="font-bold text-gray-900 text-sm mt-1">Circle Positif</h4>
+                        <p class="text-xs text-gray-600 mt-1">Bergabung dengan komunitas ekstrakurikuler, olahraga, seni, atau kajian remaja masjid.</p>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl border border-emerald-100 shadow-xs">
+                        <span class="text-xs font-extrabold text-amber-600">04. TUTUP AURAT</span>
+                        <h4 class="font-bold text-gray-900 text-sm mt-1">Berbusana Syar'i</h4>
+                        <p class="text-xs text-gray-600 mt-1">Berpakaian sopan dan menutup aurat sebagai identitas kemuliaan dan pelindung diri.</p>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl border border-emerald-100 shadow-xs">
+                        <span class="text-xs font-extrabold text-amber-600">05. KUATKAN IBADAH</span>
+                        <h4 class="font-bold text-gray-900 text-sm mt-1">Shalat & Puasa</h4>
+                        <p class="text-xs text-gray-600 mt-1">Menjaga shalat 5 waktu (mencegah perbuatan keji & mungkar) dan berpuasa sunnah pengendali syahwat.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bagian D: Simulasi Studi Kasus Dilema Remaja -->
+            <div class="bg-white rounded-3xl border-2 border-amber-300 shadow-md overflow-hidden">
+                <div class="bg-amber-500 text-emerald-950 px-6 py-4 flex items-center justify-between">
+                    <div class="flex items-center gap-2.5">
+                        <i data-lucide="git-branch" class="w-5 h-5"></i>
+                        <h2 class="font-extrabold text-base sm:text-lg">D. Simulasi Studi Kasus: Dilema Pergaulan Remaja</h2>
+                    </div>
+                    <span id="case-counter" class="text-xs font-bold px-3 py-1 rounded-full bg-emerald-950 text-amber-300">Kasus 1 dari 2</span>
+                </div>
+
+                <div class="p-6 space-y-5">
+                    <div id="case-scenario-box" class="bg-cream-100 rounded-2xl p-5 border border-cream-200">
+                        <h3 id="case-title" class="font-bold text-emerald-900 text-base mb-2">Kasus 1: Ajakan Pesta Ulang Tahun Malam Hari</h3>
+                        <p id="case-desc" class="text-sm text-gray-800 leading-relaxed">
+                            Raka (siswa kelas X) diajak teman sekelasnya menghadiri pesta ulang tahun di sebuah vila di luar kota pada Sabtu malam. Temannya membisikkan bahwa acara tersebut bebas pengawasan orang tua dan akan ada minuman beralkohol serta pasangan masing-masing. Jika Raka menolak, ia takut dianggap "kuper" dan dijauhi dari kelompok pertemanannya. Sebagai pelajar muslim yang memahami QS. Al-Isra': 32, keputusan apa yang sebaiknya diambil Raka?
+                        </p>
+                    </div>
+
+                    <!-- Pilihan Keputusan -->
+                    <div id="case-options" class="space-y-3">
+                        <!-- Rendered by JS -->
+                    </div>
+
+                    <!-- Umpan Balik Edukatif -->
+                    <div id="case-feedback" class="hidden rounded-2xl p-5 border transition-all">
+                        <!-- Rendered by JS -->
+                    </div>
+
+                    <div class="flex justify-between items-center pt-2">
+                        <button onclick="prevCase()" id="btn-prev-case" class="px-4 py-2 rounded-xl text-xs font-bold bg-gray-100 text-gray-600 hover:bg-gray-200 disabled:opacity-40 cursor-pointer" disabled>
+                            &larr; Kasus Sebelumnya
+                        </button>
+                        <button onclick="nextCase()" id="btn-next-case" class="px-4 py-2 rounded-xl text-xs font-bold bg-emerald-700 text-white hover:bg-emerald-800 cursor-pointer">
+                            Kasus Berikutnya &rarr;
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- TAB 4: KUIS INTERAKTIF (EVALUASI HOTS)                    -->
+        <!-- ========================================================= -->
+        <section id="tab-kuis" class="tab-content space-y-6">
+            <!-- Form Identitas Siswa sebelum Mulai Kuis -->
+            <div id="quiz-intro" class="bg-white rounded-3xl p-6 sm:p-8 border border-gray-200 shadow-sm max-w-2xl mx-auto text-center space-y-5">
+                <div class="w-16 h-16 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center mx-auto">
+                    <i data-lucide="award" class="w-8 h-8"></i>
+                </div>
+                <div>
+                    <h2 class="text-2xl font-bold text-emerald-900">Evaluasi Pembelajaran (Kuis HOTS)</h2>
+                    <p class="text-sm text-gray-600 mt-1">
+                        Uji pemahamanmu mengenai dalil, hukum tajwid, analisis dampak, dan studi kasus pergaulan bebas (8 Soal Pilihan Ganda).
+                    </p>
+                </div>
+
+                <div class="text-left space-y-3 bg-cream-50 p-5 rounded-2xl border border-cream-200">
+                    <div>
+                        <label for="student-name" class="block text-xs font-bold uppercase text-emerald-900 mb-1">Nama Lengkap Siswa *</label>
+                        <input type="text" id="student-name" placeholder="Contoh: Ahmad Fauzan / Siti Aisyah" class="w-full px-4 py-2.5 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-emerald-600 text-sm bg-white">
+                    </div>
+                    <div>
+                        <label for="student-class" class="block text-xs font-bold uppercase text-emerald-900 mb-1">Kelas *</label>
+                        <input type="text" id="student-class" placeholder="Contoh: X IPA 1 / X-E2" class="w-full px-4 py-2.5 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-emerald-600 text-sm bg-white">
+                    </div>
+                    <p id="quiz-error" class="text-xs text-rose-600 font-semibold hidden">Mohon isi Nama Lengkap dan Kelas terlebih dahulu untuk mencetak hasil belajar.</p>
+                </div>
+
+                <button onclick="startQuiz()" class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-sm shadow-lg transition-all cursor-pointer">
+                    Mulai Mengerjakan Kuis &rarr;
+                </button>
+            </div>
+
+            <!-- Area Pertanyaan Kuis -->
+            <div id="quiz-container" class="hidden bg-white rounded-3xl p-6 sm:p-8 border border-gray-200 shadow-sm max-w-3xl mx-auto space-y-6">
+                <div class="flex items-center justify-between border-b border-gray-100 pb-4">
+                    <div>
+                        <span id="quiz-progress-label" class="text-xs font-bold uppercase tracking-wider text-emerald-700">Soal 1 dari 8</span>
+                        <div class="w-40 sm:w-56 h-2 bg-gray-100 rounded-full mt-1.5 overflow-hidden">
+                            <div id="quiz-progress-bar" class="h-full bg-amber-500 transition-all duration-300" style="width: 12.5%"></div>
+                        </div>
+                    </div>
+                    <span id="quiz-category-badge" class="text-xs font-semibold px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200">
+                        Analisis Dalil
+                    </span>
+                </div>
+
+                <div id="quiz-question-box" class="space-y-4">
+                    <!-- Question text & options injected via JS -->
+                </div>
+
+                <!-- Pembahasan langsung setelah menjawab -->
+                <div id="quiz-explanation" class="hidden rounded-2xl p-4 text-sm border"></div>
+
+                <div class="flex justify-end pt-2">
+                    <button id="quiz-next-btn" onclick="nextQuestion()" class="hidden px-6 py-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-sm transition-all cursor-pointer">
+                        Soal Selanjutnya &rarr;
+                    </button>
+                </div>
+            </div>
+
+            <!-- Hasil Akhir & Sertifikat Belajar -->
+            <div id="quiz-result" class="hidden max-w-3xl mx-auto space-y-6">
+                <div id="certificate-area" class="bg-cream-50 rounded-3xl p-6 sm:p-10 border-4 border-emerald-800 shadow-xl relative overflow-hidden">
+                    <div class="text-center space-y-3 relative z-10">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-800 text-amber-300 text-xs font-bold uppercase tracking-widest">
+                            Sertifikat Capaian Belajar • PAI & BP Kelas X
+                        </div>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold text-emerald-950 pt-1">Hasil Evaluasi Pembelajaran</h2>
+                        <p class="text-xs sm:text-sm text-gray-600">Materi: Menghindari Pergaulan Bebas dan Perbuatan Zina</p>
+
+                        <div class="py-4 my-2 border-y border-emerald-800/20">
+                            <p class="text-xs text-gray-500 uppercase">Diberikan kepada:</p>
+                            <h3 id="cert-name" class="text-xl sm:text-2xl font-extrabold text-emerald-900 mt-1">Nama Siswa</h3>
+                            <p id="cert-class" class="text-sm font-semibold text-amber-700">Kelas X</p>
+                        </div>
+
+                        <div class="flex flex-wrap justify-center gap-6 py-2">
+                            <div class="bg-white px-6 py-3 rounded-2xl border border-emerald-200 shadow-xs">
+                                <span class="text-xs text-gray-500 block">Skor Akhir</span>
+                                <span id="cert-score" class="text-3xl font-extrabold text-emerald-700">100</span>
+                            </div>
+                            <div class="bg-white px-6 py-3 rounded-2xl border border-emerald-200 shadow-xs">
+                                <span class="text-xs text-gray-500 block">Predikat</span>
+                                <span id="cert-predicate" class="text-lg font-extrabold text-amber-600 mt-1 block">Sangat Baik (Mumtaz)</span>
+                            </div>
+                        </div>
+
+                        <p id="cert-message" class="text-xs sm:text-sm text-gray-700 max-w-xl mx-auto leading-relaxed pt-2">
+                            Alhamdulillah! Kamu telah menunjukkan pemahaman yang sangat baik dalam menganalisis dalil dan hikmah larangan pergaulan bebas. Terus jaga kehormatan dirimu!
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="flex flex-wrap justify-center gap-3 no-print">
+                    <button onclick="window.print()" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white font-bold text-sm shadow-md cursor-pointer">
+                        <i data-lucide="printer" class="w-4 h-4"></i>
+                        <span>Cetak / Simpan PDF Hasil</span>
+                    </button>
+                    <button onclick="resetQuiz()" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-emerald-950 font-bold text-sm shadow-md cursor-pointer">
+                        <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                        <span>Ulangi Kuis</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- TAB 5: REFLEKSI DIRI & KOMITMEN PRIBADI                   -->
+        <!-- ========================================================= -->
+        <section id="tab-refleksi" class="tab-content space-y-6">
+            <div class="bg-white rounded-3xl p-6 sm:p-8 border border-gray-200 shadow-sm">
+                <div class="max-w-3xl">
+                    <span class="text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-emerald-100 text-emerald-800">Muhasabah Remaja</span>
+                    <h2 class="text-xl sm:text-2xl font-bold text-emerald-900 mt-2">Refleksi Diri & Komitmen Menjaga Kehormatan ('Iffah)</h2>
+                    <p class="text-sm text-gray-600 mt-1">
+                        Centang kebiasaan baik di bawah ini yang sudah atau siap kamu terapkan mulai hari ini sebagai wujud ketakwaan kepada Allah Swt.
+                    </p>
+                </div>
+
+                <div class="mt-6 space-y-3" id="reflection-checklist">
+                    <label class="flex items-start gap-3.5 p-4 rounded-2xl border border-gray-200 hover:bg-emerald-50/50 cursor-pointer transition-all">
+                        <input type="checkbox" onchange="updateReflection()" class="ref-check w-5 h-5 mt-0.5 rounded text-emerald-700 focus:ring-emerald-600">
+                        <div>
+                            <span class="font-bold text-gray-900 text-sm">Meyakini Sepenuh Hati Keharaman Pergaulan Bebas & Zina</span>
+                            <p class="text-xs text-gray-600 mt-0.5">Saya yakin tanpa keraguan bahwa larangan zina dalam QS. Al-Isra': 32 adalah ketetapan mutlak Allah Swt. demi kebaikan hidup saya.</p>
+                        </div>
+                    </label>
+
+                    <label class="flex items-start gap-3.5 p-4 rounded-2xl border border-gray-200 hover:bg-emerald-50/50 cursor-pointer transition-all">
+                        <input type="checkbox" onchange="updateReflection()" class="ref-check w-5 h-5 mt-0.5 rounded text-emerald-700 focus:ring-emerald-600">
+                        <div>
+                            <span class="font-bold text-gray-900 text-sm">Menghadirkan Kesadaran Muraqabah (Diawasi Allah)</span>
+                            <p class="text-xs text-gray-600 mt-0.5">Saya yakin Allah Swt. selalu melihat aktivitas saya baik saat bersama teman maupun saat sendirian memegang gawai.</p>
+                        </div>
+                    </label>
+
+                    <label class="flex items-start gap-3.5 p-4 rounded-2xl border border-gray-200 hover:bg-emerald-50/50 cursor-pointer transition-all">
+                        <input type="checkbox" onchange="updateReflection()" class="ref-check w-5 h-5 mt-0.5 rounded text-emerald-700 focus:ring-emerald-600">
+                        <div>
+                            <span class="font-bold text-gray-900 text-sm">Menjaga Batas Interaksi (Non-Mahram)</span>
+                            <p class="text-xs text-gray-600 mt-0.5">Saya berkomitmen tidak berduaan di tempat sepi (khalwat) dan menjaga etika komunikasi dengan lawan jenis.</p>
+                        </div>
+                    </label>
+
+                    <label class="flex items-start gap-3.5 p-4 rounded-2xl border border-gray-200 hover:bg-emerald-50/50 cursor-pointer transition-all">
+                        <input type="checkbox" onchange="updateReflection()" class="ref-check w-5 h-5 mt-0.5 rounded text-emerald-700 focus:ring-emerald-600">
+                        <div>
+                            <span class="font-bold text-gray-900 text-sm">Bijak Bermedia Sosial & Menjaga Pandangan</span>
+                            <p class="text-xs text-gray-600 mt-0.5">Saya menghindari konten pornografi, tontonan tidak mendidik, dan tidak mengunggah konten yang mengundang fitnah.</p>
+                        </div>
+                    </label>
+
+                    <label class="flex items-start gap-3.5 p-4 rounded-2xl border border-gray-200 hover:bg-emerald-50/50 cursor-pointer transition-all">
+                        <input type="checkbox" onchange="updateReflection()" class="ref-check w-5 h-5 mt-0.5 rounded text-emerald-700 focus:ring-emerald-600">
+                        <div>
+                            <span class="font-bold text-gray-900 text-sm">Berani Berkata "Tidak" pada Ajakan Negatif</span>
+                            <p class="text-xs text-gray-600 mt-0.5">Saya berani menolak ajakan teman untuk nongkrong larut malam, merokok, miras, atau pacaran yang melanggar norma agama.</p>
+                        </div>
+                    </label>
+
+                    <label class="flex items-start gap-3.5 p-4 rounded-2xl border border-gray-200 hover:bg-emerald-50/50 cursor-pointer transition-all">
+                        <input type="checkbox" onchange="updateReflection()" class="ref-check w-5 h-5 mt-0.5 rounded text-emerald-700 focus:ring-emerald-600">
+                        <div>
+                            <span class="font-bold text-gray-900 text-sm">Menutup Aurat & Menjaga Sopan Santun</span>
+                            <p class="text-xs text-gray-600 mt-0.5">Saya membiasakan berpakaian rapi dan menutup aurat sesuai syariat Islam sebagai bentuk menghargai diri sendiri.</p>
+                        </div>
+                    </label>
+
+                    <label class="flex items-start gap-3.5 p-4 rounded-2xl border border-gray-200 hover:bg-emerald-50/50 cursor-pointer transition-all">
+                        <input type="checkbox" onchange="updateReflection()" class="ref-check w-5 h-5 mt-0.5 rounded text-emerald-700 focus:ring-emerald-600">
+                        <div>
+                            <span class="font-bold text-gray-900 text-sm">Mengisi Masa Muda dengan Prestasi & Ibadah</span>
+                            <p class="text-xs text-gray-600 mt-0.5">Saya menjaga shalat lima waktu dan menyalurkan energi remaja pada hobi positif, olahraga, dan prestasi akademik.</p>
+                        </div>
+                    </label>
+                </div>
+
+                <!-- Kartu Ikrar Komitmen Pribadi -->
+                <div class="mt-8 bg-gradient-to-br from-emerald-900 to-teal-950 text-white rounded-2xl p-6 space-y-4">
+                    <div class="flex items-center justify-between">
+                        <h3 class="font-bold text-amber-400 text-base flex items-center gap-2">
+                            <i data-lucide="pen-tool" class="w-4 h-4"></i>
+                            <span>Tulis Komitmen Pribadimu</span>
+                        </h3>
+                        <span id="reflection-status" class="text-xs px-2.5 py-1 rounded-full bg-white/10 text-emerald-200">0 / 5 Poin Terpilih</span>
+                    </div>
+                    <textarea id="personal-pledge" rows="3" placeholder="Tuliskan satu kalimat tekad/janji pada dirimu sendiri untuk menjaga kehormatan diri dan masa depanmu..." class="w-full rounded-xl p-3.5 text-sm text-gray-900 bg-cream-50 focus:outline-none focus:ring-2 focus:ring-amber-400"></textarea>
+                    <div class="flex flex-wrap items-center justify-between gap-3">
+                        <button onclick="savePledge()" class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-emerald-950 font-bold text-sm transition-all cursor-pointer">
+                            Simpan Ikrar Komitmen
+                        </button>
+                        <button onclick="copyPledge()" id="copy-pledge-btn" class="hidden inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-semibold cursor-pointer">
+                            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                            <span>Salin Ikrar untuk Tugas Kelas</span>
+                        </button>
+                    </div>
+                    <div id="pledge-saved-box" class="hidden bg-emerald-800/80 border border-emerald-600 rounded-xl p-4 text-sm text-emerald-100">
+                        <!-- Saved pledge appears here -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-gray-200 py-5 mt-12 no-print">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-gray-500">
+            <p>Media Pembelajaran Interaktif <strong>PAI & Budi Pekerti Kelas X SMA</strong> • Kurikulum Merdeka</p>
+            <p class="text-emerald-700 font-medium">"Sebaik-baik perhiasan dunia adalah kehormatan dan akhlak mulia."</p>
+        </div>
+    </footer>
+
+    <!-- Toast Notification (Pengganti alert()) -->
+    <div id="toast-msg" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 bg-emerald-900 text-white px-4 py-3 rounded-xl shadow-xl border border-amber-400/50 text-xs sm:text-sm font-medium flex items-center gap-2">
+        <i data-lucide="check-circle" class="w-4 h-4 text-amber-400"></i>
+        <span id="toast-text">Pesan notifikasi</span>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- JAVASCRIPT LOGIC                                          -->
+    <!-- ========================================================= -->
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Track visited tabs for progress indicator
+        const visitedTabs = new Set(['beranda']);
+
+        function switchTab(tabId) {
+            // Update tab content visibility
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+            document.getElementById('tab-' + tabId).classList.add('active');
+
+            // Update navigation button styles
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('bg-amber-500', 'text-emerald-950', 'font-semibold', 'shadow-md');
+                btn.classList.add('text-emerald-100', 'hover:bg-emerald-800/80', 'font-medium');
+            });
+
+            const activeBtn = document.getElementById('btn-' + tabId);
+            activeBtn.classList.remove('text-emerald-100', 'hover:bg-emerald-800/80', 'font-medium');
+            activeBtn.classList.add('bg-amber-500', 'text-emerald-950', 'font-semibold', 'shadow-md');
+
+            // Update progress
+            visitedTabs.add(tabId);
+            const count = visitedTabs.size;
+            const percent = Math.round((count / 5) * 100);
+            document.getElementById('progress-text').textContent = `${count} / 5 Modul Dijelajahi`;
+            document.getElementById('progress-circle').textContent = `${percent}%`;
+
+            // Scroll to top smoothly
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Toast Helper (No alert() used)
+        function showToast(message) {
+            const toast = document.getElementById('toast-msg');
+            document.getElementById('toast-text').textContent = message;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3000);
+        }
+
+        // =========================================================
+        // DATA & LOGIC: KAJIAN TAJWID INTERAKTIF
+        // =========================================================
+        const tajwidData = {
+            isra: [
+                {
+                    badge: "Mad Thabi'i & Qalqalah Sugra",
+                    desc: "<strong>وَلَا تَقْرَبُوا (Walaa taqrabuu):</strong> Terdapat <em>Mad Thabi'i</em> pada huruf Lam berharakat fathah bertemu alif (dibaca panjang 2 harakat), serta <em>Qalqalah Sugra</em> pada huruf Qaf sukun di tengah kalimat (dibaca memantul ringan)."
+                },
+                {
+                    badge: "Alif Lam Syamsiyah & Mad Jaiz Munfasil",
+                    desc: "<strong>الزِّنٰىٓ (Az-zinaaa):</strong> Hukum <em>Alif Lam Syamsiyah</em> karena Alif Lam bertemu huruf Zai bertasydid. Di akhir kata terdapat <em>Mad Jaiz Munfasil</em> karena Mad Thabi'i bertemu hamzah di lain kata (dibaca panjang 4–5 harakat)."
+                },
+                {
+                    badge: "Ghunnah & Mad Silah Qasirah",
+                    desc: "<strong>اِنَّهٗ (Innahuu):</strong> Terdapat <em>Ghunnah Musyaddadah</em> pada huruf Nun bertasydid (dibaca mendengung 2 harakat), serta <em>Mad Silah Qasirah</em> pada Ha dhamir (dibaca panjang 2 harakat)."
+                },
+                {
+                    badge: "Idgham Bighunnah (jika washal)",
+                    desc: "<strong>فَاحِشَةً ۗ وَسَاۤءَ (Faahisyatan wa saa'a):</strong> Terdapat huruf Mad bertemu Hamzah dalam satu kata pada <em>wa saa'a</em> yang merupakan <em>Mad Wajib Muttasil</em> (panjang 4–5 harakat). Jika dibaca terus (washal), tanwin bertemu Wawu menjadi <em>Idgham Bighunnah</em>."
+                },
+                {
+                    badge: "Mad 'Iwadh",
+                    desc: "<strong>سَبِيْلًا (Sabiilaa):</strong> Apabila berhenti (waqaf) di akhir ayat, harakat fathatain pada huruf Lam dibaca panjang 2 harakat menggantikan tanwin; hukum ini disebut <em>Mad 'Iwadh</em>."
+                }
+            ],
+            nur: [
+                {
+                    badge: "Alif Lam Syamsiyah",
+                    desc: "<strong>اَلزَّانِيَةُ وَالزَّانِيْ (Az-zaaniyatu waz-zaanii):</strong> Terdapat hukum <em>Alif Lam Syamsiyah</em> karena Alif Lam bertemu dengan huruf Zai (ز) bertasydid, sehingga huruf Lam dileburkan ke huruf Zai."
+                },
+                {
+                    badge: "Idgham Mimi & Izhar Halqi",
+                    desc: "<strong>مِّنْهُمَا (Minhumaa):</strong> Nun sukun bertemu huruf Ha (ه) merupakan hukum <em>Izhar Halqi</em> (dibaca jelas tanpa dengung). Sebelumnya terdapat tanwin bertemu Mim yang dibaca <em>Idgham Bighunnah</em>."
+                },
+                {
+                    badge: "Ikhfa' Haqiqi",
+                    desc: "<strong>رَأْفَةٌ فِيْ (Ra'fatun fii):</strong> Tanwin dhammah pada huruf Ta Marbuthah bertemu dengan huruf Fa (ف) merupakan hukum <em>Ikhfa' Haqiqi</em> (dibaca samar-samar disertai dengung)."
+                },
+                {
+                    badge: "Mad Wajib Muttasil & Idgham Bighunnah",
+                    desc: "<strong>طَاۤىِٕفَةٌ مِّنَ (Thaa'ifatum mina):</strong> Terdapat <em>Mad Wajib Muttasil</em> pada huruf Tha bertemu alif dan hamzah dalam satu kata, diikuti <em>Idgham Bighunnah</em> karena tanwin bertemu Mim bertasydid."
+                }
+            ]
+        };
+
+        function showTajwid(surah, index, element) {
+            // Reset active state on words inside the same card
+            const parent = element.parentElement;
+            parent.querySelectorAll('.tajwid-word').forEach(el => el.classList.remove('active'));
+            element.classList.add('active');
+
+            // Update feedback box
+            const data = tajwidData[surah][index];
+            document.getElementById(`${surah}-tajwid-badge`).textContent = data.badge;
+            document.getElementById(`${surah}-tajwid-desc`).innerHTML = data.desc;
+        }
+
+        // =========================================================
+        // DATA & LOGIC: DAMPAK BURUK (TAB 3)
+        // =========================================================
+        const impactContents = {
+            agama: {
+                title: "Dampak dari Aspek Agama & Spiritual",
+                icon: "moon-star",
+                color: "emerald",
+                points: [
+                    "<strong>Termasuk Dosa Besar (Al-Kaba'ir):</strong> Zina menempati urutan dosa besar setelah syirik dan pembunuhan yang mendatangkan murka Allah Swt.",
+                    "<strong>Hilangnya Cahaya Iman:</strong> Sebagaimana sabda Nabi saw., saat seseorang berzina, kesempurnaan imannya tercabut dari hatinya.",
+                    "<strong>Terhalangnya Keberkahan Hidup:</strong> Hati menjadi gelisah, sulit khusyuk dalam beribadah, dan jauh dari rahmat Allah Swt."
+                ]
+            },
+            medis: {
+                title: "Dampak dari Aspek Kesehatan & Medis",
+                icon: "heart-pulse",
+                color: "rose",
+                points: [
+                    "<strong>Penyakit Menular Seksual (PMS):</strong> Risiko tinggi tertular HIV/AIDS, Sifilis, Gonore (kencing nanah), dan Herpes kelamin yang merusak organ tubuh.",
+                    "<strong>Risiko Kanker Serviks:</strong> Hubungan seksual di usia remaja meningkatkan kerentanan infeksi virus HPV penyebab kanker leher rahim.",
+                    "<strong>Bahaya Kehamilan Usia Dini & Aborsi Ilegal:</strong> Organ reproduksi remaja belum siap mengandung, berisiko menyebabkan komplikasi fatal hingga kematian ibu muda."
+                ]
+            },
+            psikologis: {
+                title: "Dampak dari Aspek Psikologis & Masa Depan",
+                icon: "brain",
+                color: "amber",
+                points: [
+                    "<strong>Trauma, Depresi & Rasa Bersalah Berkepanjangan:</strong> Pelaku sering mengalami tekanan batin hebat, kecemasan, hingga kehilangan rasa percaya diri.",
+                    "<strong>Putus Sekolah & Terhambatnya Cita-Cita:</strong> Kehamilan di luar nikah sering memaksa remaja berhenti sekolah sebelum lulus SMA.",
+                    "<strong>Kesiapan Mental yang Belum Matang:</strong> Remaja terpaksa menanggung beban tanggung jawab rumah tangga di usia yang seharusnya fokus belajar."
+                ]
+            },
+            sosial: {
+                title: "Dampak dari Aspek Sosial & Kekeluargaan",
+                icon: "users",
+                color: "blue",
+                points: [
+                    "<strong>Mencemarkan Nama Baik Keluarga:</strong> Orang tua menanggung rasa malu dan beban sosial di tengah masyarakat.",
+                    "<strong>Kerusakan Nasab (Garis Keturunan):</strong> Anak yang lahir di luar nikah kehilangan hak nasab, hak wali nikah (bagi anak perempuan), dan hak waris dari ayah biologisnya menurut hukum Islam.",
+                    "<strong>Stigma Negatif Masyarakat:</strong> Pelaku kerap dikucilkan dari pergaulan sehat di lingkungan sekitar."
+                ]
+            }
+        };
+
+        function selectImpact(key, btnElement) {
+            if (btnElement) {
+                document.querySelectorAll('.impact-btn').forEach(btn => {
+                    btn.classList.remove('bg-emerald-700', 'text-white', 'font-bold');
+                    btn.classList.add('bg-gray-100', 'text-gray-700', 'font-semibold');
+                });
+                btnElement.classList.remove('bg-gray-100', 'text-gray-700', 'font-semibold');
+                btnElement.classList.add('bg-emerald-700', 'text-white', 'font-bold');
+            }
+
+            const item = impactContents[key];
+            const display = document.getElementById('impact-display');
+            display.innerHTML = `
+                <h3 class="font-bold text-emerald-900 text-base sm:text-lg mb-3">${item.title}</h3>
+                <ul class="space-y-2.5 text-sm text-gray-700">
+                    ${item.points.map(pt => `
+                        <li class="flex items-start gap-2.5 bg-white p-3 rounded-xl border border-gray-200/80">
+                            <span class="w-2 h-2 rounded-full bg-amber-500 mt-2 shrink-0"></span>
+                            <span>${pt}</span>
+                        </li>
+                    `).join('')}
+                </ul>
+            `;
+        }
+        // Initialize first impact view
+        selectImpact('agama', null);
+
+        // =========================================================
+        // DATA & LOGIC: SIMULASI STUDI KASUS (TAB 3)
+        // =========================================================
+        const caseStudies = [
+            {
+                title: "Kasus 1: Ajakan Pesta Ulang Tahun Malam Hari",
+                desc: "Raka (siswa kelas X) diajak teman sekelasnya menghadiri pesta ulang tahun di sebuah vila di luar kota pada Sabtu malam. Temannya membisikkan bahwa acara tersebut bebas pengawasan orang tua dan akan ada minuman beralkohol serta pasangan masing-masing. Jika Raka menolak, ia takut dianggap 'kuper' dan dijauhi dari kelompok pertemanannya. Sebagai pelajar muslim yang memahami QS. Al-Isra': 32, keputusan apa yang sebaiknya diambil Raka?",
+                options: [
+                    {
+                        text: "Ikut datang sebentar saja demi menjaga solidaritas teman, dengan niat tidak akan ikut minum alkohol.",
+                        isBest: false,
+                        feedback: "<strong>Kurang Tepat!</strong> Niat baik tidak membenarkan berada di lingkungan maksiat. Prinsip <em>Wala taqrabuz-zina</em> (jangan mendekati zina) mengajarkan kita menjauhi pintu-pintu fitnah sejak awal sebelum terjerumus."
+                    },
+                    {
+                        text: "Menolak dengan tegas namun santun, lalu mengalihkan waktu Sabtu malam untuk kegiatan positif bersama keluarga atau komunitas olahraga/masjid.",
+                        isBest: true,
+                        feedback: "<strong>Pilihan Sangat Tepat!</strong> Raka menerapkan prinsip <em>Saddudz-Dzari'ah</em> (menutup jalan keburukan). Teman sejati tidak akan menjerumuskan pada kerusakan masa depan dan murka Allah Swt."
+                    },
+                    {
+                        text: "Marah dan memaki teman yang mengajak di grup kelas agar semua orang tahu keburukan mereka.",
+                        isBest: false,
+                        feedback: "<strong>Kurang Bijak!</strong> Menolak kemungkaran tetap harus dilakukan dengan akhlak mulia dan cara yang santun agar tidak memicu permusuhan baru."
+                    }
+                ]
+            },
+            {
+                title: "Kasus 2: Batasan Privasi & Komunikasi di Media Sosial",
+                desc: "Nadia sering bertukar pesan (chat) hingga larut malam dengan teman lawan jenisnya. Lama-kelamaan, obrolan tersebut mengarah pada rayuan dan permintaan untuk saling mengirim foto pribadi tanpa menutup aurat. Nadia merasa ragu karena takut kehilangan perhatian dari temannya tersebut. Langkah terbaik apa yang harus dilakukan Nadia?",
+                options: [
+                    {
+                        text: "Menuruti permintaan tersebut karena percaya temannya tidak akan menyebarkan foto itu ke orang lain.",
+                        isBest: false,
+                        feedback: "<strong>Sangat Berbahaya!</strong> Di era digital, jejak foto pribadi sangat rentan disalahgunakan (ancaman siber/pemerasan) serta melanggar perintah Allah untuk menjaga aurat dan kehormatan diri."
+                    },
+                    {
+                        text: "Segera menghentikan obrolan yang mengarah pada maksiat, memblokir atau membatasi interaksi, serta menjaga kehormatan diri ('iffah).",
+                        isBest: true,
+                        feedback: "<strong>Keputusan Cerdas & Berani!</strong> Menjaga kehormatan di dunia maya sama wajibnya dengan di dunia nyata. Allah Swt. akan mengganti dengan lingkungan pertemanan yang jauh lebih mulia."
+                    },
+                    {
+                        text: "Mengirim foto dengan syarat temannya juga mengirimkan foto serupa agar adil.",
+                        isBest: false,
+                        feedback: "<strong>Keliru!</strong> Bertukar hal yang diharamkan tetap merupakan dosa dan sama-sama merusak martabat kedua belah pihak."
+                    }
+                ]
+            }
+        ];
+
+        let currentCaseIdx = 0;
+
+        function renderCase() {
+            const c = caseStudies[currentCaseIdx];
+            document.getElementById('case-counter').textContent = `Kasus ${currentCaseIdx + 1} dari ${caseStudies.length}`;
+            document.getElementById('case-title').textContent = c.title;
+            document.getElementById('case-desc').textContent = c.desc;
+
+            const optionsContainer = document.getElementById('case-options');
+            optionsContainer.innerHTML = c.options.map((opt, idx) => `
+                <button onclick="evaluateCase(${idx})" class="w-full text-left p-4 rounded-xl border border-gray-200 hover:border-emerald-600 hover:bg-emerald-50/60 transition-all text-sm font-medium text-gray-800 flex items-start gap-3 cursor-pointer">
+                    <span class="w-6 h-6 rounded-full bg-emerald-100 text-emerald-800 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">${String.fromCharCode(65 + idx)}</span>
+                    <span>${opt.text}</span>
+                </button>
+            `).join('');
+
+            const fb = document.getElementById('case-feedback');
+            fb.classList.add('hidden');
+
+            document.getElementById('btn-prev-case').disabled = currentCaseIdx === 0;
+            document.getElementById('btn-next-case').disabled = currentCaseIdx === caseStudies.length - 1;
+        }
+
+        function evaluateCase(optIdx) {
+            const opt = caseStudies[currentCaseIdx].options[optIdx];
+            const fb = document.getElementById('case-feedback');
+            fb.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-400', 'text-emerald-950', 'bg-rose-50', 'border-rose-400', 'text-rose-950');
+
+            if (opt.isBest) {
+                fb.classList.add('bg-emerald-50', 'border-emerald-400', 'text-emerald-950');
+            } else {
+                fb.classList.add('bg-rose-50', 'border-rose-400', 'text-rose-950');
+            }
+            fb.innerHTML = `<p class="text-sm leading-relaxed">${opt.feedback}</p>`;
+        }
+
+        function nextCase() {
+            if (currentCaseIdx < caseStudies.length - 1) {
+                currentCaseIdx++;
+                renderCase();
+            }
+        }
+
+        function prevCase() {
+            if (currentCaseIdx > 0) {
+                currentCaseIdx--;
+                renderCase();
+            }
+        }
+        renderCase();
+
+        // =========================================================
+        // DATA & LOGIC: KUIS EVALUASI HOTS (TAB 4)
+        // =========================================================
+        const quizQuestions = [
+            {
+                category: "Analisis Dalil",
+                question: "Dalam QS. Al-Isra'/17: 32, Allah Swt. berfirman 'Wa lā taqrabuz-zinā' (Janganlah kamu mendekati zina). Hikmah utama penggunaan kata 'mendekati' daripada 'melakukan' adalah...",
+                options: [
+                    "Karena hukum zina baru berlaku apabila sudah dilakukan berulang kali",
+                    "Sebagai tindakan preventif (pencegahan) agar manusia menutup seluruh celah dan sarana yang mengantarkan pada zina",
+                    "Karena mendekati zina lebih besar dosanya dibandingkan melakukannya",
+                    "Agar manusia bebas bergaul asalkan tidak sampai melakukan hubungan terlarang"
+                ],
+                correct: 1,
+                explanation: "Dalam kaidah ushul fikih dikenal prinsip Saddudz-Dzari'ah (menutup pintu keburukan). Larangan mendekati zina berarti segala pengantarnya seperti berkhalwat, mengumbar pandangan, dan pornografi juga dilarang."
+            },
+            {
+                category: "Ilmu Tajwid",
+                question: "Perhatikan potongan lafaz QS. Al-Isra' ayat 32 berikut: 'وَلَا تَقْرَبُوا الزِّنٰىٓ'. Hukum bacaan tajwid yang terdapat pada huruf Qaf sukun (تَقْرَبُوا) dan Alif Lam pada kata (الزِّنٰىٓ) secara berurutan adalah...",
+                options: [
+                    "Qalqalah Kubra dan Alif Lam Qamariyah",
+                    "Qalqalah Sugra dan Alif Lam Syamsiyah",
+                    "Idgham Bighunnah dan Ikhfa Haqiqi",
+                    "Mad Thabi'i dan Izhar Halqi"
+                ],
+                correct: 1,
+                explanation: "Huruf Qaf sukun di tengah kata dibaca memantul ringan (Qalqalah Sugra), sedangkan Alif Lam bertemu huruf Zai bertasydid dileburkan sehingga disebut Alif Lam Syamsiyah."
+            },
+            {
+                category: "Kandungan QS. An-Nur: 2",
+                question: "Berdasarkan QS. An-Nur/24: 2, hukuman bagi pezina laki-laki dan perempuan yang belum menikah (ghairu muhshan) adalah didera sebanyak 100 kali dan disaksikan oleh sebagian orang-orang beriman. Tujuan disaksikannya hukuman tersebut adalah...",
+                options: [
+                    "Untuk mempermalukan keluarga pelaku seumur hidup",
+                    "Sebagai hiburan bagi masyarakat sekitar",
+                    "Memberikan efek jera sosial agar masyarakat takut mendekati perbuatan serupa",
+                    "Menggantikan kewajiban bertaubat bagi pelaku"
+                ],
+                correct: 2,
+                explanation: "Penyaksian oleh sekelompok kaum mukminin berfungsi sebagai deterrent effect (efek jera sosial) agar masyarakat menyadari beratnya konsekuensi pelanggaran hukum Allah."
+            },
+            {
+                category: "Klasifikasi Fikih",
+                question: "Seseorang yang sudah pernah terikat dalam pernikahan yang sah, lalu melakukan perbuatan zina, dalam fikih Islam dikategorikan sebagai...",
+                options: [
+                    "Zina Ghairu Muhshan",
+                    "Zina Muhshan",
+                    "Zina Al-Lammam",
+                    "Syubhat Nikah"
+                ],
+                correct: 1,
+                explanation: "Zina Muhshan adalah zina yang dilakukan oleh orang yang sudah/pernah menikah secara sah (baligh, berakal, merdeka). Sanksinya jauh lebih berat dibanding zina ghairu muhshan."
+            },
+            {
+                category: "Analisis Dampak Sosial",
+                question: "Salah satu dampak paling fatal dari perbuatan zina terhadap tatanan keluarga dan generasi masa depan adalah rusaknya nasab. Yang dimaksud dengan rusaknya nasab adalah...",
+                options: [
+                    "Anak yang lahir tidak memiliki hak untuk bersekolah",
+                    "Terputusnya hubungan keperdataan, hak perwalian nikah, dan hak waris anak dari ayah biologisnya secara syariat",
+                    "Anak tidak diperbolehkan bergaul dengan teman sebayanya",
+                    "Hilangnya kewajiban ibu untuk merawat anaknya"
+                ],
+                correct: 1,
+                explanation: "Menurut hukum Islam, anak hasil di luar nikah hanya memiliki hubungan nasab dengan ibunya, sehingga terputus hak perwalian nikah (jika perempuan) dan hak waris dari ayah biologisnya."
+            },
+            {
+                category: "Studi Kasus Remaja (HOTS)",
+                question: "Fajar diajak teman-temannya menonton konten dewasa melalui ponsel saat jam istirahat di sekolah. Sikap yang paling mencerminkan pengamalan sifat 'Iffah (menjaga kehormatan diri) adalah...",
+                options: [
+                    "Ikut menonton sebentar agar tidak dianggap ketinggalan zaman",
+                    "Diam saja dan membiarkan teman-temannya menonton di sampingnya",
+                    "Menolak tegas, menasihati teman dengan baik, dan segera menjauh dari tempat tersebut",
+                    "Meminta tautan videonya untuk ditonton sendirian di rumah"
+                ],
+                correct: 2,
+                explanation: "Sifat 'Iffah menuntut seorang muslim menjaga kesucian mata, telinga, dan hati dari hal-hal yang diharamkan Allah Swt. serta berani menolak ajakan maksiat."
+            },
+            {
+                category: "Pemahaman Hadis",
+                question: "Rasulullah saw. bersabda: 'Tidaklah seorang pezina berzina ketika ia sedang berzina dalam keadaan beriman...' (HR. Bukhari & Muslim). Maksud utama dari hadis tersebut adalah...",
+                options: [
+                    "Pelaku zina otomatis keluar dari Islam selamanya",
+                    "Kesempurnaan dan cahaya iman terlepas saat seseorang nekat bermaksiat karena dikalahkan hawa nafsu",
+                    "Orang yang beriman tidak mungkin tergoda oleh setan",
+                    "Pintu taubat sudah tertutup bagi orang yang pernah berbuat dosa"
+                ],
+                correct: 1,
+                explanation: "Menurut para ulama syarah hadis, iman yang sempurna mencegah maksiat. Ketika seseorang berzina, kesempurnaan imannya tercabut sementara hingga ia bertaubat dengan taubat nasuha."
+            },
+            {
+                category: "Strategi Pencegahan",
+                question: "Allah Swt. memerintahkan dalam QS. Al-Ankabut: 45 bahwa ibadah yang ditegakkan dengan benar mampu mencegah perbuatan keji (fahisyah) dan mungkar. Ibadah yang dimaksud adalah...",
+                options: [
+                    "Ibadah Shalat",
+                    "Ibadah Haji",
+                    "Zakat Fitrah",
+                    "I'tikaf"
+                ],
+                correct: 0,
+                explanation: "Shalat yang khusyuk dan terjaga waktunya menjadi benteng spiritual terkuat seorang pelajar dari perbuatan keji (termasuk zina) dan kemungkaran."
+            }
+        ];
+
+        let currentQ = 0;
+        let score = 0;
+        let studentName = "";
+        let studentClass = "";
+        let answeredCurrent = false;
+
+        function startQuiz() {
+            const nameInput = document.getElementById('student-name').value.trim();
+            const classInput = document.getElementById('student-class').value.trim();
+            const errEl = document.getElementById('quiz-error');
+
+            if (!nameInput || !classInput) {
+                errEl.classList.remove('hidden');
+                return;
+            }
+            errEl.classList.add('hidden');
+            studentName = nameInput;
+            studentClass = classInput;
+
+            currentQ = 0;
+            score = 0;
+            document.getElementById('quiz-intro').classList.add('hidden');
+            document.getElementById('quiz-result').classList.add('hidden');
+            document.getElementById('quiz-container').classList.remove('hidden');
+            renderQuestion();
+        }
+
+        function renderQuestion() {
+            answeredCurrent = false;
+            const q = quizQuestions[currentQ];
+            const total = quizQuestions.length;
+
+            document.getElementById('quiz-progress-label').textContent = `Soal ${currentQ + 1} dari ${total}`;
+            document.getElementById('quiz-progress-bar').style.width = `${((currentQ + 1) / total) * 100}%`;
+            document.getElementById('quiz-category-badge').textContent = q.category;
+
+            const box = document.getElementById('quiz-question-box');
+            box.innerHTML = `
+                <h3 class="text-base sm:text-lg font-bold text-gray-900 leading-relaxed">${q.question}</h3>
+                <div class="space-y-2.5 pt-2">
+                    ${q.options.map((opt, idx) => `
+                        <button onclick="checkAnswer(${idx}, this)" class="quiz-opt-btn w-full text-left p-4 rounded-xl border border-gray-200 hover:border-emerald-600 hover:bg-emerald-50/50 transition-all text-sm font-medium text-gray-800 flex items-start gap-3 cursor-pointer">
+                            <span class="w-6 h-6 rounded-lg bg-gray-100 text-gray-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">${String.fromCharCode(65 + idx)}</span>
+                            <span>${opt}</span>
+                        </button>
+                    `).join('')}
+                </div>
+            `;
+
+            document.getElementById('quiz-explanation').classList.add('hidden');
+            document.getElementById('quiz-next-btn').classList.add('hidden');
+        }
+
+        function checkAnswer(selectedIdx, btnElement) {
+            if (answeredCurrent) return;
+            answeredCurrent = true;
+
+            const q = quizQuestions[currentQ];
+            const allBtns = document.querySelectorAll('.quiz-opt-btn');
+
+            allBtns.forEach((btn, idx) => {
+                btn.disabled = true;
+                btn.classList.remove('hover:border-emerald-600', 'hover:bg-emerald-50/50');
+                if (idx === q.correct) {
+                    btn.classList.add('bg-emerald-100', 'border-emerald-600', 'text-emerald-950', 'font-bold');
+                } else if (idx === selectedIdx && selectedIdx !== q.correct) {
+                    btn.classList.add('bg-rose-100', 'border-rose-500', 'text-rose-950');
+                } else {
+                    btn.classList.add('opacity-60');
+                }
+            });
+
+            const expBox = document.getElementById('quiz-explanation');
+            expBox.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-300', 'text-emerald-900', 'bg-rose-50', 'border-rose-300', 'text-rose-900');
+
+            if (selectedIdx === q.correct) {
+                score++;
+                expBox.classList.add('bg-emerald-50', 'border-emerald-300', 'text-emerald-900');
+                expBox.innerHTML = `<strong>Benar!</strong> ${q.explanation}`;
+            } else {
+                expBox.classList.add('bg-rose-50', 'border-rose-300', 'text-rose-900');
+                expBox.innerHTML = `<strong>Kurang Tepat.</strong> ${q.explanation}`;
+            }
+
+            const nextBtn = document.getElementById('quiz-next-btn');
+            nextBtn.textContent = currentQ === quizQuestions.length - 1 ? "Lihat Hasil & Sertifikat →" : "Soal Selanjutnya →";
+            nextBtn.classList.remove('hidden');
+        }
+
+        function nextQuestion() {
+            if (currentQ < quizQuestions.length - 1) {
+                currentQ++;
+                renderQuestion();
+            } else {
+                showQuizResult();
+            }
+        }
+
+        function showQuizResult() {
+            document.getElementById('quiz-container').classList.add('hidden');
+            document.getElementById('quiz-result').classList.remove('hidden');
+
+            const finalScore = Math.round((score / quizQuestions.length) * 100);
+            document.getElementById('cert-name').textContent = studentName;
+            document.getElementById('cert-class').textContent = `Kelas: ${studentClass}`;
+            document.getElementById('cert-score').textContent = finalScore;
+
+            let pred = "";
+            let msg = "";
+            if (finalScore >= 85) {
+                pred = "Sangat Baik (Mumtaz)";
+                msg = "MasyaAllah! Pemahamanmu terhadap dalil dan hikmah menjaga kehormatan diri sangat luar biasa. Jadilah teladan pergaulan sehat di sekolahmu!";
+            } else if (finalScore >= 70) {
+                pred = "Baik (Jayyid)";
+                msg = "Alhamdulillah! Kamu sudah memahami materi dengan baik. Terus tingkatkan ketelitian pada hukum tajwid dan penerapan studi kasus sehari-hari.";
+            } else {
+                pred = "Perlu Pendalaman";
+                msg = "Terus semangat belajar! Silakan pelajari kembali bagian Kajian Dalil dan Analisis Dampak, lalu coba ulangi kuis untuk hasil yang lebih optimal.";
+            }
+
+            document.getElementById('cert-predicate').textContent = pred;
+            document.getElementById('cert-message').textContent = msg;
+        }
+
+        function resetQuiz() {
+            document.getElementById('quiz-result').classList.add('hidden');
+            document.getElementById('quiz-intro').classList.remove('hidden');
+        }
+
+        // =========================================================
+        // DATA & LOGIC: REFLEKSI DIRI & KOMITMEN (TAB 5)
+        // =========================================================
+        function updateReflection() {
+            const checks = document.querySelectorAll('.ref-check:checked').length;
+            document.getElementById('reflection-status').textContent = `${checks} / 5 Poin Terpilih`;
+        }
+
+        function savePledge() {
+            const pledgeText = document.getElementById('personal-pledge').value.trim();
+            const checks = document.querySelectorAll('.ref-check:checked').length;
+
+            if (!pledgeText) {
+                showToast("Tuliskan kalimat komitmen pribadimu terlebih dahulu.");
+                return;
+            }
+
+            const savedBox = document.getElementById('pledge-saved-box');
+            savedBox.classList.remove('hidden');
+            savedBox.innerHTML = `
+                <p class="text-xs uppercase font-bold text-amber-300 mb-1">Ikrar Komitmen Tercatat (${checks}/5 Kebiasaan Baik):</p>
+                <p class="italic font-medium">"${pledgeText}"</p>
+            `;
+            document.getElementById('copy-pledge-btn').classList.remove('hidden');
+            showToast("Ikrar komitmenmu berhasil disimpan!");
+        }
+
+        function copyPledge() {
+            const pledgeText = document.getElementById('personal-pledge').value.trim();
+            const checks = document.querySelectorAll('.ref-check:checked').length;
+            const fullText = `Refleksi PAI Kelas X (Menghindari Pergaulan Bebas & Zina)\nKomitmen (${checks}/5 Poin): "${pledgeText}"`;
+
+            // Use execCommand fallback for iframe compatibility
+            const tempInput = document.createElement('textarea');
+            tempInput.value = fullText;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+
+            showToast("Teks komitmen berhasil disalin ke clipboard!");
+        }
+    </script>
+</body>
+</html>
